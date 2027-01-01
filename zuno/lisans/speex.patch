@@ -1,0 +1,19 @@
+--- FFmpeg-n7.1/libavcodec/speexdec.c	2024-09-29 19:47:04.000000000 +0300
++++ src/libavcodec/speexdec.c	2026-12-25 02:15:06.024996964 +0300
+@@ -1495,6 +1495,7 @@
+         s->frame_size = NB_FRAME_SIZE;
+     }
+ 
++    s->frame_size = NB_FRAME_SIZE << s->mode;
+     if (s->bitrate > 0)
+         avctx->bit_rate = s->bitrate;
+     av_channel_layout_uninit(&avctx->ch_layout);
+@@ -1576,7 +1577,7 @@
+ 
+     *got_frame_ptr = 1;
+ 
+-    return (get_bits_count(&s->gb) + 7) >> 3;
++    return avpkt->size;
+ }
+ 
+ static av_cold int speex_decode_close(AVCodecContext *avctx)
